@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal profile card with lime-accent bento layout and working light/dark mode toggle." />
+  <meta name="theme-color" content="#0a0a0a" id="theme-color-meta" />
+  <title>Personal Profile Card</title>
+  <script>
+    (function () {
+      var STORAGE_KEY = "profile-card-theme";
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        }
+      } catch (e) {
+        // Fallback to dark mode if storage is unavailable
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.getElementById("theme-color-meta");
+      if (meta) {
+        meta.setAttribute("content", theme === "light" ? "#e7e9e2" : "#0a0a0a");
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page-bg: #0a0a0a;
+      --bg: #141414;
+      --frame-border: rgba(255, 255, 255, 0.08);
+      --frame-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      --surface: #212121;
+      --surface-hover: #292929;
+      --surface-border: rgba(255, 255, 255, 0.06);
+      --text: #f5f5f5;
+      --text-muted: #a6a6a6;
+      --lime: #8ae662;
+      --lime-strong: #76db4c;
+      --lime-ink: #141414;
+      --lime-muted: #1e2d17;
+      --chip-bg: #151515;
+      --chip-border: rgba(255, 255, 255, 0.09);
+      --chip-hover-border: rgba(138, 230, 98, 0.55);
+      --switch-track: #8ae662;
+      --switch-thumb: #141414;
+      --avatar-fill: #141414;
+      --avatar-detail: #242424;
+      --avatar-accent: #8ae662;
+      --r-frame: 26px;
+      --r-hero: 20px;
+      --r-card: 16px;
+      --gap: 10px;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --page-bg: #e7e9e2;
+      --bg: #f6f7f3;
+      --frame-border: rgba(20, 20, 20, 0.09);
+      --frame-shadow: 0 18px 46px rgba(20, 20, 20, 0.09);
+      --surface: #ffffff;
+      --surface-hover: #e8f8de;
+      --surface-border: rgba(20, 20, 20, 0.09);
+      --text: #141414;
+      --text-muted: #4c5349;
+      --lime: #8ae662;
+      --lime-strong: #73d649;
+      --lime-ink: #141414;
+      --lime-muted: #1e2d17;
+      --chip-bg: #f4f6f1;
+      --chip-border: rgba(20, 20, 20, 0.09);
+      --chip-hover-border: #3d8b20;
+      --switch-track: #d4d8cf;
+      --switch-thumb: #141414;
+      --avatar-fill: #141414;
+      --avatar-detail: #292929;
+      --avatar-accent: #8ae662;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: clamp(12px, 3vw, 24px);
+      background-color: var(--page-bg);
+      color: var(--text);
+      font-family:
+        "SF Pro Display",
+        "Inter",
+        ui-sans-serif,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+      line-height: 1.38;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .bento {
+      width: 100%;
+      max-width: 560px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+      background-color: var(--bg);
+      border: 1px solid var(--frame-border);
+      border-radius: var(--r-frame);
+      box-shadow: var(--frame-shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* ---------- Hero card with inverted-corner cutout notch ---------- */
+    .hero-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      background-color: var(--lime);
+      color: var(--lime-ink);
+      border-radius: 0 var(--r-hero) var(--r-hero) var(--r-hero);
+      overflow: hidden;
+      min-height: 290px;
+    }
+
+    .hero-notch {
+      position: relative;
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+      align-self: start;
+      width: fit-content;
+      max-width: 82%;
+      min-width: 132px;
+      min-height: calc(var(--r-hero) * 2 + 6px);
+      margin: -1px 0 0 -1px;
+      display: flex;
+      align-items: center;
+      padding: 10px 22px 12px 14px;
+      background-color: var(--bg);
+      color: var(--text);
+      border-bottom-right-radius: var(--r-hero);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      z-index: 3;
+    }
+
+    /* Smooth concave fillets connecting the notch to the green hero edges */
+    .hero-notch::before,
+    .hero-notch::after {
+      content: "";
+      position: absolute;
+      width: calc(var(--r-hero) + 1px);
+      height: calc(var(--r-hero) + 1px);
+      background: radial-gradient(
+        circle at 100% 100%,
+        transparent calc(var(--r-hero) - 0.5px),
+        var(--bg) calc(var(--r-hero) + 0.35px)
+      );
+      pointer-events: none;
+    }
+
+    .hero-notch::before {
+      top: -1px;
+      left: calc(100% - 1px);
+    }
+
+    .hero-notch::after {
+      top: calc(100% - 1px);
+      left: -1px;
+    }
+
+    .greeting {
+      margin: 0;
+      font-size: clamp(1.18rem, 3.6vw, 1.55rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+
+    .greeting strong {
+      font-weight: 700;
+    }
+
+    .greeting span {
+      font-weight: 300;
+      opacity: 0.92;
+    }
+
+    .hero-intro {
+      position: relative;
+      grid-column: 1;
+      grid-row: 2;
+      align-self: center;
+      padding: 14px 18px 4px;
+      z-index: 2;
+      min-width: 0;
+    }
+
+    .name {
+      margin: 0;
+      font-size: clamp(1.48rem, 4.2vw, 1.98rem);
+      font-weight: 300;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--lime-ink);
+      overflow-wrap: anywhere;
+    }
+
+    .name strong {
+      font-weight: 700;
+    }
+
+    .accent-rule {
+      display: flex;
+      align-items: center;
+      width: min(168px, 76%);
+      margin: 8px 0 7px;
+    }
+
+    .accent-rule::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--lime-ink);
+      flex-shrink: 0;
+    }
+
+    .accent-rule::after {
+      content: "";
+      height: 2px;
+      flex: 1;
+      background-color: var(--lime-ink);
+      border-radius: 999px;
+    }
+
+    .role {
+      margin: 0;
+      font-size: clamp(0.88rem, 2.2vw, 0.98rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--lime-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .signature {
+      display: block;
+      width: min(142px, 66%);
+      height: auto;
+      margin-top: 12px;
+      color: var(--lime-ink);
+    }
+
+    .hero-visual {
+      position: relative;
+      grid-column: 1;
+      grid-row: 3;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      min-height: 158px;
+      padding: 6px 14px 0;
+      z-index: 1;
+    }
+
+    .portrait-slot {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: 100%;
+      max-width: 192px;
+      line-height: 0;
+    }
+
+    .portrait-svg,
+    .portrait-slot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 180px;
+      object-fit: contain;
+      object-position: bottom center;
+      user-select: none;
+    }
+
+    /* Hand-drawn doodles */
+    .doodle {
+      position: absolute;
+      color: var(--lime-ink);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .doodle-spark-1 {
+      top: 10%;
+      left: 8%;
+      width: 16px;
+      height: 16px;
+    }
+
+    .doodle-spark-2 {
+      top: 6%;
+      right: 6%;
+      width: 15px;
+      height: 15px;
+    }
+
+    .doodle-arrow {
+      top: 20%;
+      left: -18%;
+      width: 58px;
+      height: auto;
+      display: none;
+    }
+
+    .doodle-smile {
+      bottom: 24%;
+      right: -2%;
+      width: 34px;
+      height: auto;
+      transform: rotate(-10deg);
+    }
+
+    /* Ruler ticks along bottom-left edge */
+    .ruler {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 56%;
+      max-width: 240px;
+      height: 20px;
+      color: var(--lime-ink);
+      opacity: 0.78;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* ---------- Bottom asymmetric bento row ---------- */
+    .bottom-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--gap);
+    }
+
+    .bento-card {
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--r-card);
+      color: var(--text);
+      transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+    }
+
+    .skills-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .skills-header {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .skills-title {
+      margin: 0;
+      font-size: clamp(1.08rem, 3vw, 1.22rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .skills-subtitle {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .skills-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 7px 11px 7px 8px;
+      border-radius: 10px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .skill-item:hover {
+      border-color: var(--chip-hover-border);
+      transform: translateY(-1px);
+    }
+
+    .skill-index {
+      display: inline-grid;
+      place-items: center;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 4px;
+      border-radius: 6px;
+      background-color: var(--lime);
+      color: var(--lime-ink);
+      font-size: 0.66rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .skill-name {
+      overflow-wrap: anywhere;
+    }
+
+    /* Interactive Light/Dark mode bento card */
+    .theme-card {
+      appearance: none;
+      position: relative;
+      width: 100%;
+      min-height: 68px;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .theme-card:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--chip-hover-border);
+    }
+
+    .theme-card:active {
+      transform: scale(0.985);
+    }
+
+    .theme-card:focus-visible {
+      outline: 2px solid var(--lime-strong);
+      outline-offset: 3px;
+    }
+
+    .theme-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .theme-icon svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .theme-icon .icon-sun {
+      display: none;
+    }
+
+    .theme-icon .icon-moon {
+      display: block;
+    }
+
+    html[data-theme="light"] .theme-icon .icon-moon {
+      display: none;
+    }
+
+    html[data-theme="light"] .theme-icon .icon-sun {
+      display: block;
+    }
+
+    .switch-track {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      background-color: var(--switch-track);
+      transition: background-color 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--switch-thumb);
+      transform: translateX(16px);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="light"] .switch-thumb {
+      transform: translateX(0);
+    }
+
+    .theme-card-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-right: 18px;
+    }
+
+    .theme-state {
+      font-size: clamp(1.08rem, 3vw, 1.24rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .theme-hint {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .theme-arrow {
+      position: absolute;
+      right: 14px;
+      bottom: 13px;
+      width: 15px;
+      height: 15px;
+      color: var(--text);
+      opacity: 0.85;
+      transition: transform 0.2s ease;
+    }
+
+    .theme-card:hover .theme-arrow {
+      transform: translate(2px, 2px);
+    }
+
+    /* ---------- Tablet & Desktop layouts ---------- */
+    @media (min-width: 560px) {
+      :root {
+        --r-frame: 28px;
+        --r-hero: 22px;
+        --r-card: 18px;
+        --gap: 12px;
+      }
+
+      .bento {
+        padding: 14px;
+      }
+
+      .hero-card {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        min-height: 310px;
+      }
+
+      .hero-notch {
+        padding: 12px 26px 15px 18px;
+      }
+
+      .hero-intro {
+        padding: 14px 8px 34px 24px;
+        align-self: end;
+      }
+
+      .signature {
+        margin-top: 16px;
+      }
+
+      .hero-visual {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        padding: 18px 16px 0 0;
+        align-items: flex-end;
+        justify-content: flex-end;
+      }
+
+      .portrait-slot {
+        max-width: 240px;
+      }
+
+      .portrait-svg,
+      .portrait-slot img {
+        max-height: 282px;
+      }
+
+      .doodle-arrow {
+        display: block;
+        top: 18%;
+        left: -22%;
+        width: 62px;
+      }
+
+      .doodle-spark-1 {
+        top: 5%;
+        left: 8%;
+      }
+
+      .doodle-spark-2 {
+        top: 1%;
+        right: 8%;
+      }
+
+      .doodle-smile {
+        bottom: 29%;
+        right: 1%;
+      }
+
+      .bottom-bento {
+        grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      }
+
+      .skills-card {
+        padding: 18px 20px;
+        justify-content: center;
+      }
+
+      .theme-card {
+        min-height: 150px;
+        padding: 18px 18px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 350px) {
+      :root {
+        --r-frame: 22px;
+        --r-hero: 18px;
+      }
+
+      .hero-notch {
+        min-width: 124px;
+        padding: 9px 18px 11px 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body,
+      .bento,
+      .hero-notch,
+      .bento-card,
+      .skill-item,
+      .switch-track,
+      .switch-thumb,
+      .theme-arrow {
+        transition: none;
+      }
+
+      .skill-item:hover,
+      .theme-card:active,
+      .theme-card:hover .theme-arrow {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="bento">
+    <!-- Top Lime Hero Card with Cutout Notch -->
+    <article class="hero-card" aria-labelledby="profile-name">
+      <div class="hero-notch">
+        <p class="greeting"><strong>Hi</strong> <span>There,</span></p>
+      </div>
+
+      <header class="hero-intro">
+        <!-- Replace with your name -->
+        <h1 class="name" id="profile-name">I’m <strong>Your Name</strong></h1>
+        <div class="accent-rule" aria-hidden="true"></div>
+        <!-- Replace with your professional role -->
+        <p class="role">Your Professional Role</p>
+
+        <!-- Minimalist placeholder signature flourish (replace or remove as desired) -->
+        <svg class="signature" viewBox="0 0 220 68" fill="none" aria-hidden="true">
+          <path d="M8 32C18 14 48 9 54 20C59 30 34 38 42 52C48 62 66 22 72 16C74 28 60 56 64 58C71 42 84 22 90 19C89 33 78 52 84 49C92 44 98 28 106 32C113 36 105 49 116 44C126 39 135 16 141 18C144 26 127 56 131 60" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M126 38C136 33 145 36 149 41C154 46 158 34 166 37C171 39 169 44 176 42C183 40 192 37 212 37" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M16 33L186 31" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.88" />
+        </svg>
+      </header>
+
+      <div class="hero-visual">
+        <div class="portrait-slot">
+          <!-- Playful hand-drawn doodles -->
+          <svg class="doodle doodle-spark-1" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L14.2 9.2L21 12L14.2 14.8L12 22L9.8 14.8L3 12L9.8 9.2L12 2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+          </svg>
+          <svg class="doodle doodle-spark-2" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L14 9.5L20.5 12L14 14.5L12 21L10 14.5L3.5 12L10 9.5L12 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+          </svg>
+          <svg class="doodle doodle-arrow" viewBox="0 0 96 54" fill="none" aria-hidden="true">
+            <path d="M8 44C14 18 42 12 46 26C50 40 31 44 31 32C31 18 62 10 86 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M77 16L87 24L75 29" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="doodle doodle-smile" viewBox="0 0 54 34" fill="none" aria-hidden="true">
+            <circle cx="19" cy="11" r="2.2" fill="currentColor" />
+            <circle cx="34" cy="9" r="2.2" fill="currentColor" />
+            <path d="M8 17C16 29 38 28 46 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+
+          <!-- Replace this placeholder SVG with <img src="your-photo.png" alt="Your Name" /> -->
+          <svg class="portrait-svg" viewBox="0 0 280 310" fill="none" role="img" aria-label="Placeholder profile portrait">
+            <!-- Shoulders & crewneck torso -->
+            <path d="M16 310C22 250 56 216 105 205L114 196H166L175 205C224 216 258 250 264 310H16Z" fill="var(--avatar-fill)" />
+            <path d="M106 205C119 229 161 229 174 205" stroke="var(--avatar-accent)" stroke-width="3.2" stroke-linecap="round" />
+            <!-- Neck -->
+            <path d="M118 166H162V204C162 216 118 216 118 204V166Z" fill="var(--avatar-fill)" />
+            <!-- Ears -->
+            <ellipse cx="86" cy="123" rx="8.5" ry="14.5" fill="var(--avatar-fill)" />
+            <ellipse cx="194" cy="123" rx="8.5" ry="14.5" fill="var(--avatar-fill)" />
+            <!-- Head shape -->
+            <path d="M90 108C90 74 112 52 140 52C168 52 190 74 190 108C190 144 169 178 140 178C111 178 90 144 90 108Z" fill="var(--avatar-fill)" />
+            <!-- Modern swept hairstyle -->
+            <path d="M86 112C82 88 86 58 112 45C134 34 168 38 184 57C197 72 198 96 194 113C190 95 182 80 169 75C153 68 128 73 108 79C96 83 89 96 86 112Z" fill="var(--avatar-fill)" />
+            <path d="M94 74C112 48 156 42 182 65C166 56 140 54 115 62C106 65 99 69 94 74Z" fill="var(--avatar-detail)" />
+            <!-- Subtle glasses frames -->
+            <rect x="98" y="108" width="35" height="23" rx="7" stroke="var(--avatar-accent)" stroke-width="3.2" fill="none" />
+            <rect x="147" y="108" width="35" height="23" rx="7" stroke="var(--avatar-accent)" stroke-width="3.2" fill="none" />
+            <path d="M133 118H147" stroke="var(--avatar-accent)" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M90 114L98 116M182 116L190 114" stroke="var(--avatar-accent)" stroke-width="2.8" stroke-linecap="round" />
+            <!-- Minimal warm smile -->
+            <path d="M124 152C133 160 147 160 156 152" stroke="var(--avatar-accent)" stroke-width="3" stroke-linecap="round" />
+            <!-- Crisp monogram tag on tee -->
+            <text x="140" y="274" text-anchor="middle" fill="var(--avatar-accent)" font-size="22" font-weight="700" letter-spacing="3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif">YN</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Ruler ticks along bottom-left edge -->
+      <svg class="ruler" viewBox="0 0 300 26" preserveAspectRatio="xMinYMax slice" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.3">
+          <line x1="10" y1="26" x2="10" y2="18" />
+          <line x1="18" y1="26" x2="18" y2="20" />
+          <line x1="26" y1="26" x2="26" y2="20" />
+          <line x1="34" y1="26" x2="34" y2="20" />
+          <line x1="42" y1="26" x2="42" y2="16" />
+          <line x1="50" y1="26" x2="50" y2="20" />
+          <line x1="58" y1="26" x2="58" y2="20" />
+          <line x1="66" y1="26" x2="66" y2="20" />
+          <line x1="74" y1="26" x2="74" y2="14" />
+          <line x1="82" y1="26" x2="82" y2="20" />
+          <line x1="90" y1="26" x2="90" y2="20" />
+          <line x1="98" y1="26" x2="98" y2="20" />
+          <line x1="106" y1="26" x2="106" y2="16" />
+          <line x1="114" y1="26" x2="114" y2="20" />
+          <line x1="122" y1="26" x2="122" y2="20" />
+          <line x1="130" y1="26" x2="130" y2="20" />
+          <line x1="138" y1="26" x2="138" y2="14" />
+          <line x1="146" y1="26" x2="146" y2="20" />
+          <line x1="154" y1="26" x2="154" y2="20" />
+          <line x1="162" y1="26" x2="162" y2="20" />
+          <line x1="170" y1="26" x2="170" y2="16" />
+          <line x1="178" y1="26" x2="178" y2="20" />
+          <line x1="186" y1="26" x2="186" y2="20" />
+          <line x1="194" y1="26" x2="194" y2="20" />
+          <line x1="202" y1="26" x2="202" y2="14" />
+          <line x1="210" y1="26" x2="210" y2="20" />
+          <line x1="218" y1="26" x2="218" y2="20" />
+          <line x1="226" y1="26" x2="226" y2="20" />
+          <line x1="234" y1="26" x2="234" y2="16" />
+          <line x1="242" y1="26" x2="242" y2="20" />
+          <line x1="250" y1="26" x2="250" y2="20" />
+          <line x1="258" y1="26" x2="258" y2="20" />
+          <line x1="266" y1="26" x2="266" y2="14" />
+          <line x1="274" y1="26" x2="274" y2="20" />
+          <line x1="282" y1="26" x2="282" y2="20" />
+        </g>
+        <g fill="currentColor" font-size="7.5" font-weight="600" font-family="ui-sans-serif, -apple-system, sans-serif">
+          <text x="71" y="10">1</text>
+          <text x="135" y="10">2</text>
+          <text x="199" y="10">3</text>
+        </g>
+      </svg>
+    </article>
+
+    <!-- Bottom Asymmetric Bento Row -->
+    <div class="bottom-bento">
+      <section class="bento-card skills-card" aria-labelledby="skills-heading">
+        <div class="skills-header">
+          <h2 class="skills-title" id="skills-heading">Technical Skills</h2>
+          <p class="skills-subtitle">Core tools &amp; technologies</p>
+        </div>
+        <ul class="skills-list">
+          <!-- Replace with your three technical skills -->
+          <li class="skill-item">
+            <span class="skill-index" aria-hidden="true">01</span>
+            <span class="skill-name">Technical Skill 1</span>
+          </li>
+          <li class="skill-item">
+            <span class="skill-index" aria-hidden="true">02</span>
+            <span class="skill-name">Technical Skill 2</span>
+          </li>
+          <li class="skill-item">
+            <span class="skill-index" aria-hidden="true">03</span>
+            <span class="skill-name">Technical Skill 3</span>
+          </li>
+        </ul>
+      </section>
+
+      <button
+        id="theme-toggle"
+        class="bento-card theme-card"
+        type="button"
+        role="switch"
+        aria-checked="true"
+        aria-label="Dark mode"
+      >
+        <span class="theme-card-top" aria-hidden="true">
+          <span class="theme-icon">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="switch-track">
+            <span class="switch-thumb"></span>
+          </span>
+        </span>
+
+        <span class="theme-card-copy" aria-hidden="true">
+          <span class="theme-state" id="theme-label">Dark</span>
+          <span class="theme-hint" id="theme-hint">switch to light</span>
+        </span>
+
+        <svg class="theme-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 7l10 10"></path>
+          <path d="M17 7v10H7"></path>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "profile-card-theme";
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var label = document.getElementById("theme-label");
+      var hint = document.getElementById("theme-hint");
+      var meta = document.getElementById("theme-color-meta");
+
+      function applyTheme(theme) {
+        var isDark = theme === "dark";
+        root.setAttribute("data-theme", theme);
+        toggle.setAttribute("aria-checked", String(isDark));
+        label.textContent = isDark ? "Dark" : "Light";
+        hint.textContent = isDark ? "switch to light" : "switch to dark";
+        if (meta) {
+          meta.setAttribute("content", isDark ? "#0a0a0a" : "#e7e9e2");
+        }
+      }
+
+      applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+
+      toggle.addEventListener("click", function () {
+        var current = root.getAttribute("data-theme");
+        var next = current === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem(STORAGE_KEY, next);
+        } catch (e) {
+          // Theme still switches cleanly for the current session
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
