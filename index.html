@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Personal profile card with lime-accent bento layout and working light/dark mode toggle." />
   <meta name="theme-color" content="#0a0a0a" id="theme-color-meta" />
-  <title>Personal Profile Card</title>
+  <title>Ronit — Software Engineer</title>
   <script>
     (function () {
       var STORAGE_KEY = "profile-card-theme";
@@ -44,11 +44,12 @@
       --chip-bg: #151515;
       --chip-border: rgba(255, 255, 255, 0.09);
       --chip-hover-border: rgba(138, 230, 98, 0.55);
-      --switch-track: #8ae662;
-      --switch-thumb: #141414;
-      --avatar-fill: #141414;
-      --avatar-detail: #242424;
-      --avatar-accent: #8ae662;
+      --java-cup: #6fa3c7;
+      --java-steam: #f89820;
+      --react-color: #61dafb;
+      --dotnet-bg: #512bd4;
+      --mysql-teal: #2ea3b8;
+      --mysql-amber: #f29111;
       --r-frame: 26px;
       --r-hero: 20px;
       --r-card: 16px;
@@ -73,11 +74,12 @@
       --chip-bg: #f4f6f1;
       --chip-border: rgba(20, 20, 20, 0.09);
       --chip-hover-border: #3d8b20;
-      --switch-track: #d4d8cf;
-      --switch-thumb: #141414;
-      --avatar-fill: #141414;
-      --avatar-detail: #292929;
-      --avatar-accent: #8ae662;
+      --java-cup: #3a6a8e;
+      --java-steam: #e76f00;
+      --react-color: #087ea4;
+      --dotnet-bg: #512bd4;
+      --mysql-teal: #00758f;
+      --mysql-amber: #e28007;
     }
 
     *,
@@ -117,9 +119,19 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    .layout {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
     .bento {
       width: 100%;
       max-width: 560px;
+      flex: 0 1 560px;
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -207,6 +219,78 @@
       opacity: 0.92;
     }
 
+    /* Compact theme toggle pill in hero top-right corner */
+    .theme-pill {
+      appearance: none;
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 11px 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--frame-border);
+      background-color: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+    }
+
+    .theme-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .theme-pill:active {
+      transform: scale(0.96);
+    }
+
+    .theme-pill:focus-visible {
+      outline: 2px solid var(--lime-ink);
+      outline-offset: 2px;
+    }
+
+    .theme-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 15px;
+      height: 15px;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .theme-icon svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    .theme-icon .icon-sun {
+      display: none;
+    }
+
+    .theme-icon .icon-moon {
+      display: block;
+    }
+
+    html[data-theme="light"] .theme-icon .icon-moon {
+      display: none;
+    }
+
+    html[data-theme="light"] .theme-icon .icon-sun {
+      display: block;
+    }
+
     .hero-intro {
       position: relative;
       grid-column: 1;
@@ -277,10 +361,10 @@
       grid-column: 1;
       grid-row: 3;
       display: flex;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: flex-end;
-      min-height: 158px;
-      padding: 6px 14px 0;
+      min-height: 175px;
+      padding: 8px 0 0 14px;
       z-index: 1;
     }
 
@@ -288,21 +372,21 @@
       position: relative;
       display: flex;
       align-items: flex-end;
-      justify-content: center;
+      justify-content: flex-end;
       width: 100%;
-      max-width: 192px;
+      max-width: 210px;
       line-height: 0;
     }
 
-    .portrait-svg,
-    .portrait-slot img {
+    .portrait-img {
       display: block;
       width: 100%;
       height: auto;
-      max-height: 180px;
+      max-height: 225px;
       object-fit: contain;
-      object-position: bottom center;
+      object-position: bottom right;
       user-select: none;
+      -webkit-user-drag: none;
     }
 
     /* Hand-drawn doodles */
@@ -314,30 +398,30 @@
     }
 
     .doodle-spark-1 {
-      top: 10%;
-      left: 8%;
-      width: 16px;
-      height: 16px;
+      top: 12%;
+      left: -6%;
+      width: 17px;
+      height: 17px;
     }
 
     .doodle-spark-2 {
-      top: 6%;
-      right: 6%;
+      top: 2%;
+      right: 12%;
       width: 15px;
       height: 15px;
     }
 
     .doodle-arrow {
-      top: 20%;
-      left: -18%;
+      top: 22%;
+      left: -26%;
       width: 58px;
       height: auto;
       display: none;
     }
 
     .doodle-smile {
-      bottom: 24%;
-      right: -2%;
+      bottom: 44%;
+      left: -24%;
       width: 34px;
       height: auto;
       transform: rotate(-10deg);
@@ -407,9 +491,9 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .skill-item {
@@ -417,11 +501,11 @@
       align-items: center;
       gap: 9px;
       width: 100%;
-      padding: 7px 11px 7px 8px;
-      border-radius: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
       background-color: var(--chip-bg);
       border: 1px solid var(--chip-border);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--text);
       transition:
@@ -435,156 +519,502 @@
       transform: translateY(-1px);
     }
 
-    .skill-index {
+    .skill-logo {
       display: inline-grid;
       place-items: center;
-      min-width: 21px;
-      height: 21px;
-      padding: 0 4px;
-      border-radius: 6px;
-      background-color: var(--lime);
-      color: var(--lime-ink);
-      font-size: 0.66rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .skill-logo svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .skill-logo-dotnet {
+      background-color: var(--dotnet-bg);
+      border-color: transparent;
+    }
+
+    .skill-logo-dotnet svg {
+      width: 26px;
+      height: 20px;
     }
 
     .skill-name {
       overflow-wrap: anywhere;
     }
 
-    /* Interactive Light/Dark mode bento card */
-    .theme-card {
+    /* Interactive Contact bento card */
+    .contact-card {
       appearance: none;
       position: relative;
       width: 100%;
-      min-height: 68px;
-      padding: 12px 18px;
+      min-height: 70px;
+      padding: 14px 18px;
       display: flex;
       flex-direction: row;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 12px;
-      text-align: left;
       font: inherit;
+      text-decoration: none;
+      text-align: left;
+      color: var(--text);
       cursor: pointer;
     }
 
-    .theme-card:hover {
+    .contact-card:hover,
+    .layout.is-contact-open .contact-card {
       background-color: var(--surface-hover);
       border-color: var(--chip-hover-border);
     }
 
-    .theme-card:active {
+    .contact-card:active {
       transform: scale(0.985);
     }
 
-    .theme-card:focus-visible {
+    .contact-card:focus-visible {
       outline: 2px solid var(--lime-strong);
       outline-offset: 3px;
     }
 
-    .theme-card-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .theme-icon {
+    .contact-badge {
       display: inline-grid;
       place-items: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background-color: var(--chip-bg);
-      border: 1px solid var(--chip-border);
-      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--lime);
+      color: var(--lime-ink);
       flex-shrink: 0;
     }
 
-    .theme-icon svg {
-      width: 16px;
-      height: 16px;
+    .contact-badge svg {
+      width: 18px;
+      height: 18px;
       display: block;
     }
 
-    .theme-icon .icon-sun {
-      display: none;
-    }
-
-    .theme-icon .icon-moon {
-      display: block;
-    }
-
-    html[data-theme="light"] .theme-icon .icon-moon {
-      display: none;
-    }
-
-    html[data-theme="light"] .theme-icon .icon-sun {
-      display: block;
-    }
-
-    .switch-track {
-      position: relative;
-      width: 36px;
-      height: 20px;
-      border-radius: 999px;
-      background-color: var(--switch-track);
-      transition: background-color 0.22s ease;
-      flex-shrink: 0;
-    }
-
-    .switch-thumb {
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background-color: var(--switch-thumb);
-      transform: translateX(16px);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    html[data-theme="light"] .switch-thumb {
-      transform: translateX(0);
-    }
-
-    .theme-card-copy {
+    .contact-copy {
       display: flex;
       flex-direction: column;
       gap: 1px;
       padding-right: 18px;
     }
 
-    .theme-state {
-      font-size: clamp(1.08rem, 3vw, 1.24rem);
+    .contact-title {
+      font-size: clamp(1.1rem, 3vw, 1.28rem);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.1;
     }
 
-    .theme-hint {
-      font-size: 0.82rem;
+    .contact-hint {
+      font-size: 0.84rem;
       font-weight: 300;
       color: var(--text-muted);
       line-height: 1.25;
     }
 
-    .theme-arrow {
+    .contact-arrow {
       position: absolute;
       right: 14px;
       bottom: 13px;
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       color: var(--text);
-      opacity: 0.85;
-      transition: transform 0.2s ease;
+      opacity: 0.88;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .theme-card:hover .theme-arrow {
+    .contact-card:hover .contact-arrow {
       transform: translate(2px, 2px);
+    }
+
+    /* ---------- Contact Form Panel (Bottom sheet on mobile, modal on tablet, side panel on desktop) ---------- */
+    .contact-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background-color: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+    }
+
+    .layout.is-contact-open ~ .contact-backdrop {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.28s ease, visibility 0s linear 0s;
+    }
+
+    .contact-panel-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      visibility: hidden;
+      transition: visibility 0s linear 0.34s;
+    }
+
+    .layout.is-contact-open .contact-panel-wrap {
+      visibility: visible;
+      transition: visibility 0s linear 0s;
+    }
+
+    .contact-panel {
+      position: relative;
+      width: 100%;
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 12px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background-color: var(--bg);
+      border: 1px solid var(--frame-border);
+      border-bottom: 0;
+      border-radius: 26px 26px 0 0;
+      box-shadow: var(--frame-shadow);
+      color: var(--text);
+      pointer-events: auto;
+      opacity: 0;
+      transform: translateY(34px);
+      transition:
+        opacity 0.24s ease,
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+    }
+
+    .layout.is-contact-open .contact-panel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      margin: 0 auto 2px;
+      border-radius: 999px;
+      background-color: var(--text-muted);
+      opacity: 0.38;
+      flex-shrink: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .panel-eyebrow {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .panel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--lime);
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .panel-subtitle {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .panel-close {
+      appearance: none;
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--surface-border);
+      background-color: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .panel-close:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--chip-hover-border);
+    }
+
+    .panel-close:active {
+      transform: scale(0.95);
+    }
+
+    .panel-close:focus-visible {
+      outline: 2px solid var(--lime-strong);
+      outline-offset: 2px;
+    }
+
+    .panel-close svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .contact-form[hidden] {
+      display: none;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-grow {
+      flex: 1;
+      min-height: 110px;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--chip-border);
+      background-color: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.78;
+    }
+
+    .field-input:focus {
+      border-color: var(--lime-strong);
+      box-shadow: 0 0 0 3px rgba(138, 230, 98, 0.22);
+    }
+
+    .field-input.is-invalid {
+      border-color: #f87171;
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.16);
+    }
+
+    textarea.field-input {
+      resize: none;
+      min-height: 98px;
+      flex: 1;
+    }
+
+    .field-error {
+      margin: 0;
+      min-height: 1em;
+      font-size: 0.74rem;
+      color: #f87171;
+    }
+
+    html[data-theme="light"] .field-error {
+      color: #b91c1c;
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
+    .submit-btn {
+      appearance: none;
+      margin-top: 4px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 0;
+      background-color: var(--lime);
+      color: var(--lime-ink);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--lime-strong);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .submit-btn:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    .submit-btn svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    /* Success state inside panel */
+    .form-success {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 0 8px;
+      animation: panelFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .form-success[hidden] {
+      display: none;
+    }
+
+    .success-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background-color: var(--lime);
+      color: var(--lime-ink);
+    }
+
+    .success-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .success-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .success-text {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .secondary-btn {
+      appearance: none;
+      flex: 1 1 auto;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--chip-border);
+      background-color: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .secondary-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--chip-hover-border);
+    }
+
+    .secondary-btn:focus-visible {
+      outline: 2px solid var(--lime-strong);
+      outline-offset: 2px;
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    body.modal-open {
+      overflow: hidden;
     }
 
     /* ---------- Tablet & Desktop layouts ---------- */
@@ -622,40 +1052,41 @@
       .hero-visual {
         grid-column: 2;
         grid-row: 1 / 3;
-        padding: 18px 16px 0 0;
+        padding: 30px 0 0 0;
         align-items: flex-end;
         justify-content: flex-end;
       }
 
       .portrait-slot {
-        max-width: 240px;
+        max-width: 248px;
       }
 
-      .portrait-svg,
-      .portrait-slot img {
-        max-height: 282px;
+      .portrait-img {
+        max-height: 298px;
       }
 
       .doodle-arrow {
         display: block;
         top: 18%;
         left: -22%;
-        width: 62px;
+        width: 58px;
       }
 
       .doodle-spark-1 {
-        top: 5%;
-        left: 8%;
+        top: 2%;
+        left: -2%;
       }
 
       .doodle-spark-2 {
-        top: 1%;
-        right: 8%;
+        top: 8%;
+        right: 9%;
       }
 
       .doodle-smile {
-        bottom: 29%;
-        right: 1%;
+        top: 38%;
+        left: auto;
+        right: 5%;
+        bottom: auto;
       }
 
       .bottom-bento {
@@ -667,12 +1098,119 @@
         justify-content: center;
       }
 
-      .theme-card {
+      .contact-card {
         min-height: 150px;
         padding: 18px 18px 20px;
         flex-direction: column;
         align-items: flex-start;
         justify-content: space-between;
+      }
+    }
+
+    /* Tablet modal presentation (600px–939px) */
+    @media (min-width: 600px) and (max-width: 939px) {
+      .contact-panel-wrap {
+        inset: 0;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .contact-panel {
+        width: min(400px, 100%);
+        padding: 22px;
+        border-bottom: 1px solid var(--frame-border);
+        border-radius: var(--r-frame);
+        transform: translateY(18px) scale(0.96);
+      }
+
+      .layout.is-contact-open .contact-panel {
+        transform: translateY(0) scale(1);
+      }
+
+      .sheet-handle {
+        display: none;
+      }
+    }
+
+    /* Desktop side-by-side expansion (>= 940px) */
+    @media (min-width: 940px) {
+      .contact-backdrop {
+        display: none;
+      }
+
+      .bento {
+        flex: 0 0 560px;
+      }
+
+      .contact-panel-wrap {
+        position: static;
+        display: block;
+        flex: 0 0 0px;
+        min-width: 0;
+        margin-left: 0;
+        overflow: hidden;
+        border-radius: var(--r-frame);
+        opacity: 0;
+        transform: translateX(-16px) scale(0.975);
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          flex-basis 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+          margin-left 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.24s ease,
+          transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.38s ease,
+          visibility 0s linear 0.38s;
+      }
+
+      .layout.is-contact-open .contact-panel-wrap {
+        flex: 0 0 336px;
+        margin-left: 14px;
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        box-shadow: var(--frame-shadow);
+        visibility: visible;
+        pointer-events: auto;
+        transition:
+          flex-basis 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+          margin-left 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.3s ease 0.06s,
+          transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.38s ease,
+          visibility 0s linear 0s;
+      }
+
+      .contact-panel {
+        width: 336px;
+        height: 100%;
+        max-height: none;
+        padding: 20px 20px 18px;
+        overflow: visible;
+        border-bottom: 1px solid var(--frame-border);
+        border-radius: var(--r-frame);
+        box-shadow: none;
+        opacity: 1;
+        transform: none;
+        transition:
+          background-color 0.25s ease,
+          border-color 0.25s ease,
+          color 0.25s ease;
+      }
+
+      .layout.is-contact-open .contact-panel {
+        transform: none;
+      }
+
+      .sheet-handle {
+        display: none;
+      }
+
+      .layout.is-contact-open .contact-arrow {
+        transform: rotate(-45deg);
+      }
+
+      .layout.is-contact-open .contact-card:hover .contact-arrow {
+        transform: rotate(-45deg) translateX(2px);
       }
     }
 
@@ -692,23 +1230,38 @@
       body,
       .bento,
       .hero-notch,
+      .theme-pill,
       .bento-card,
       .skill-item,
-      .switch-track,
-      .switch-thumb,
-      .theme-arrow {
+      .contact-arrow,
+      .contact-backdrop,
+      .contact-panel-wrap,
+      .contact-panel,
+      .panel-close,
+      .field-input,
+      .submit-btn,
+      .secondary-btn {
         transition: none;
       }
 
+      .form-success {
+        animation: none;
+      }
+
+      .theme-pill:hover,
+      .theme-pill:active,
       .skill-item:hover,
-      .theme-card:active,
-      .theme-card:hover .theme-arrow {
+      .contact-card:active,
+      .contact-card:hover .contact-arrow,
+      .panel-close:active,
+      .submit-btn:active {
         transform: none;
       }
     }
   </style>
 </head>
 <body>
+  <div class="layout" id="layout">
   <main class="bento">
     <!-- Top Lime Hero Card with Cutout Notch -->
     <article class="hero-card" aria-labelledby="profile-name">
@@ -716,12 +1269,40 @@
         <p class="greeting"><strong>Hi</strong> <span>There,</span></p>
       </div>
 
+      <button
+        id="theme-toggle"
+        class="theme-pill"
+        type="button"
+        role="switch"
+        aria-checked="true"
+        aria-label="Dark mode"
+        title="Switch to light mode"
+      >
+        <span class="theme-icon" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </span>
+        <span id="theme-label" aria-hidden="true">Dark</span>
+      </button>
+
       <header class="hero-intro">
-        <!-- Replace with your name -->
-        <h1 class="name" id="profile-name">I’m <strong>Your Name</strong></h1>
+        <!-- Your name -->
+        <h1 class="name" id="profile-name">I’m <strong>Ronit</strong></h1>
         <div class="accent-rule" aria-hidden="true"></div>
-        <!-- Replace with your professional role -->
-        <p class="role">Your Professional Role</p>
+        <!-- Your professional role -->
+        <p class="role">Software Engineer</p>
 
         <!-- Minimalist placeholder signature flourish (replace or remove as desired) -->
         <svg class="signature" viewBox="0 0 220 68" fill="none" aria-hidden="true">
@@ -750,31 +1331,12 @@
             <path d="M8 17C16 29 38 28 46 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
           </svg>
 
-          <!-- Replace this placeholder SVG with <img src="your-photo.png" alt="Your Name" /> -->
-          <svg class="portrait-svg" viewBox="0 0 280 310" fill="none" role="img" aria-label="Placeholder profile portrait">
-            <!-- Shoulders & crewneck torso -->
-            <path d="M16 310C22 250 56 216 105 205L114 196H166L175 205C224 216 258 250 264 310H16Z" fill="var(--avatar-fill)" />
-            <path d="M106 205C119 229 161 229 174 205" stroke="var(--avatar-accent)" stroke-width="3.2" stroke-linecap="round" />
-            <!-- Neck -->
-            <path d="M118 166H162V204C162 216 118 216 118 204V166Z" fill="var(--avatar-fill)" />
-            <!-- Ears -->
-            <ellipse cx="86" cy="123" rx="8.5" ry="14.5" fill="var(--avatar-fill)" />
-            <ellipse cx="194" cy="123" rx="8.5" ry="14.5" fill="var(--avatar-fill)" />
-            <!-- Head shape -->
-            <path d="M90 108C90 74 112 52 140 52C168 52 190 74 190 108C190 144 169 178 140 178C111 178 90 144 90 108Z" fill="var(--avatar-fill)" />
-            <!-- Modern swept hairstyle -->
-            <path d="M86 112C82 88 86 58 112 45C134 34 168 38 184 57C197 72 198 96 194 113C190 95 182 80 169 75C153 68 128 73 108 79C96 83 89 96 86 112Z" fill="var(--avatar-fill)" />
-            <path d="M94 74C112 48 156 42 182 65C166 56 140 54 115 62C106 65 99 69 94 74Z" fill="var(--avatar-detail)" />
-            <!-- Subtle glasses frames -->
-            <rect x="98" y="108" width="35" height="23" rx="7" stroke="var(--avatar-accent)" stroke-width="3.2" fill="none" />
-            <rect x="147" y="108" width="35" height="23" rx="7" stroke="var(--avatar-accent)" stroke-width="3.2" fill="none" />
-            <path d="M133 118H147" stroke="var(--avatar-accent)" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M90 114L98 116M182 116L190 114" stroke="var(--avatar-accent)" stroke-width="2.8" stroke-linecap="round" />
-            <!-- Minimal warm smile -->
-            <path d="M124 152C133 160 147 160 156 152" stroke="var(--avatar-accent)" stroke-width="3" stroke-linecap="round" />
-            <!-- Crisp monogram tag on tee -->
-            <text x="140" y="274" text-anchor="middle" fill="var(--avatar-accent)" font-size="22" font-weight="700" letter-spacing="3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif">YN</text>
-          </svg>
+          <img
+            class="portrait-img"
+            src="profile-image.png"
+            alt="Ronit, Software Engineer"
+            decoding="async"
+          />
         </div>
       </div>
 
@@ -833,58 +1395,74 @@
           <p class="skills-subtitle">Core tools &amp; technologies</p>
         </div>
         <ul class="skills-list">
-          <!-- Replace with your three technical skills -->
           <li class="skill-item">
-            <span class="skill-index" aria-hidden="true">01</span>
-            <span class="skill-name">Technical Skill 1</span>
+            <span class="skill-logo" aria-hidden="true">
+              <!-- Java logo -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M10.5 3.5c1.1 1.1-.8 2.1.2 3.2M13.5 2.5c1.1 1.2-.8 2.3.3 3.6" stroke="var(--java-steam)" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M6.5 9.5h8.8v4.2a4.4 4.4 0 0 1-8.8 0V9.5Z" fill="var(--java-cup)" />
+                <path d="M15.3 10.7h1.4a1.8 1.8 0 0 1 0 3.6h-1.4" stroke="var(--java-cup)" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M4.5 19.5c3.5 1.4 9.5 1.4 13 0" stroke="var(--java-steam)" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="skill-name">Java</span>
           </li>
           <li class="skill-item">
-            <span class="skill-index" aria-hidden="true">02</span>
-            <span class="skill-name">Technical Skill 2</span>
+            <span class="skill-logo" aria-hidden="true">
+              <!-- React logo -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="2.1" fill="var(--react-color)" />
+                <ellipse cx="12" cy="12" rx="9.2" ry="3.7" stroke="var(--react-color)" stroke-width="1.45" />
+                <ellipse cx="12" cy="12" rx="9.2" ry="3.7" transform="rotate(60 12 12)" stroke="var(--react-color)" stroke-width="1.45" />
+                <ellipse cx="12" cy="12" rx="9.2" ry="3.7" transform="rotate(120 12 12)" stroke="var(--react-color)" stroke-width="1.45" />
+              </svg>
+            </span>
+            <span class="skill-name">React</span>
           </li>
           <li class="skill-item">
-            <span class="skill-index" aria-hidden="true">03</span>
-            <span class="skill-name">Technical Skill 3</span>
+            <span class="skill-logo skill-logo-dotnet" aria-hidden="true">
+              <!-- .NET logo -->
+              <svg viewBox="0 0 32 24" fill="none">
+                <text x="16" y="15.2" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" letter-spacing="-0.2" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif">.NET</text>
+              </svg>
+            </span>
+            <span class="skill-name">.NET</span>
+          </li>
+          <li class="skill-item">
+            <span class="skill-logo" aria-hidden="true">
+              <!-- MySQL logo -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4.2 15.8c3.2-.5 5.4-2.1 7.2-5.1 1.6-2.7 3.7-4.5 6.8-4.7-1.1 1.6-1.2 3.1-.5 4.4.8 1.5 1.8 2.1 2.6 2.5-1.4.4-2.7.1-3.9-.7-.9 2.3-2.9 4.5-6.1 5.6-2.1.7-4.2.5-6.1-2Z" stroke="var(--mysql-teal)" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+                <path d="M13.5 10.2l1.8-1.5" stroke="var(--mysql-amber)" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="15.8" cy="8.1" r="0.9" fill="var(--mysql-amber)" />
+              </svg>
+            </span>
+            <span class="skill-name">MySQL</span>
           </li>
         </ul>
       </section>
 
       <button
-        id="theme-toggle"
-        class="bento-card theme-card"
+        id="contact-toggle"
+        class="bento-card contact-card"
         type="button"
-        role="switch"
-        aria-checked="true"
-        aria-label="Dark mode"
+        aria-expanded="false"
+        aria-controls="contact-panel"
+        aria-label="Open contact form"
       >
-        <span class="theme-card-top" aria-hidden="true">
-          <span class="theme-icon">
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-            </svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2"></path>
-              <path d="M12 20v2"></path>
-              <path d="m4.93 4.93 1.41 1.41"></path>
-              <path d="m17.66 17.66 1.41 1.41"></path>
-              <path d="M2 12h2"></path>
-              <path d="M20 12h2"></path>
-              <path d="m6.34 17.66-1.41 1.41"></path>
-              <path d="m19.07 4.93-1.41 1.41"></path>
-            </svg>
-          </span>
-          <span class="switch-track">
-            <span class="switch-thumb"></span>
-          </span>
+        <span class="contact-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+            <path d="m3 7 9 6 9-6"></path>
+          </svg>
         </span>
 
-        <span class="theme-card-copy" aria-hidden="true">
-          <span class="theme-state" id="theme-label">Dark</span>
-          <span class="theme-hint" id="theme-hint">switch to light</span>
+        <span class="contact-copy">
+          <span class="contact-title">Contact</span>
+          <span class="contact-hint" id="contact-hint">get in touch</span>
         </span>
 
-        <svg class="theme-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M7 7l10 10"></path>
           <path d="M17 7v10H7"></path>
         </svg>
@@ -892,21 +1470,126 @@
     </div>
   </main>
 
+  <!-- Right-side Contact Panel on Desktop / Bottom Sheet on Mobile -->
+  <aside
+    class="contact-panel-wrap"
+    id="contact-panel"
+    aria-labelledby="contact-panel-title"
+    aria-hidden="true"
+  >
+    <div class="contact-panel">
+      <div class="sheet-handle" aria-hidden="true"></div>
+
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <p class="panel-eyebrow"><span class="panel-dot" aria-hidden="true"></span>Message</p>
+          <h2 class="panel-title" id="contact-panel-title">Let’s talk</h2>
+          <p class="panel-subtitle">Send Ronit a quick note.</p>
+        </div>
+        <button
+          id="contact-close"
+          class="panel-close"
+          type="button"
+          aria-label="Close contact form"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="field">
+          <label class="field-label" for="sender-name">Name</label>
+          <input
+            class="field-input"
+            id="sender-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder="Your name"
+            required
+          />
+          <p class="field-error" id="error-name" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="sender-email">Email</label>
+          <input
+            class="field-input"
+            id="sender-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          />
+          <p class="field-error" id="error-email" role="alert"></p>
+        </div>
+
+        <div class="field field-grow">
+          <label class="field-label" for="sender-message">Message</label>
+          <textarea
+            class="field-input"
+            id="sender-message"
+            name="message"
+            rows="4"
+            placeholder="Hi Ronit, I’d love to connect about..."
+            required
+          ></textarea>
+          <p class="field-error" id="error-message" role="alert"></p>
+        </div>
+
+        <button class="submit-btn" type="submit">
+          <span>Send Message</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 2 11 13"></path>
+            <path d="M22 2 15 22 11 13 2 9 22 2Z"></path>
+          </svg>
+        </button>
+      </form>
+
+      <div class="form-success" id="form-success" hidden role="status" aria-live="polite">
+        <span class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 12 5 5L20 7"></path>
+          </svg>
+        </span>
+        <h3 class="success-title" id="success-title">Message ready!</h3>
+        <p class="success-text">
+          This demo card runs locally with no backend, so nothing was sent yet. You can open it directly in your email app below.
+        </p>
+        <div class="success-actions">
+          <a class="submit-btn" id="mailto-fallback" href="mailto:your.email@example.com">
+            <span>Open Email App</span>
+          </a>
+          <button class="secondary-btn" id="send-another" type="button">Write another</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+  </div>
+
+  <div class="contact-backdrop" id="contact-backdrop" aria-hidden="true"></div>
+
   <script>
     (function () {
       var STORAGE_KEY = "profile-card-theme";
       var root = document.documentElement;
       var toggle = document.getElementById("theme-toggle");
       var label = document.getElementById("theme-label");
-      var hint = document.getElementById("theme-hint");
       var meta = document.getElementById("theme-color-meta");
 
       function applyTheme(theme) {
         var isDark = theme === "dark";
         root.setAttribute("data-theme", theme);
         toggle.setAttribute("aria-checked", String(isDark));
+        toggle.setAttribute(
+          "title",
+          isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
         label.textContent = isDark ? "Dark" : "Light";
-        hint.textContent = isDark ? "switch to light" : "switch to dark";
         if (meta) {
           meta.setAttribute("content", isDark ? "#0a0a0a" : "#e7e9e2");
         }
@@ -923,6 +1606,172 @@
         } catch (e) {
           // Theme still switches cleanly for the current session
         }
+      });
+
+      /* ---------- Contact Form Panel Logic ---------- */
+      // Replace with your real email address for the email-app fallback link
+      var CONTACT_EMAIL = "your.email@example.com";
+      var layout = document.getElementById("layout");
+      var contactToggle = document.getElementById("contact-toggle");
+      var contactHint = document.getElementById("contact-hint");
+      var contactPanel = document.getElementById("contact-panel");
+      var contactClose = document.getElementById("contact-close");
+      var contactBackdrop = document.getElementById("contact-backdrop");
+      var form = document.getElementById("contact-form");
+      var formSuccess = document.getElementById("form-success");
+      var successTitle = document.getElementById("success-title");
+      var mailtoFallback = document.getElementById("mailto-fallback");
+      var sendAnother = document.getElementById("send-another");
+      var nameInput = document.getElementById("sender-name");
+      var emailInput = document.getElementById("sender-email");
+      var messageInput = document.getElementById("sender-message");
+      var errorName = document.getElementById("error-name");
+      var errorEmail = document.getElementById("error-email");
+      var errorMessage = document.getElementById("error-message");
+      var isDesktopQuery = window.matchMedia
+        ? window.matchMedia("(min-width: 940px)")
+        : null;
+
+      function syncBodyLock(isOpen) {
+        var isOverlay = !isDesktopQuery || !isDesktopQuery.matches;
+        document.body.classList.toggle("modal-open", isOpen && isOverlay);
+      }
+
+      function setContactOpen(open, restoreFocus) {
+        layout.classList.toggle("is-contact-open", open);
+        contactToggle.setAttribute("aria-expanded", String(open));
+        contactToggle.setAttribute(
+          "aria-label",
+          open ? "Close contact form" : "Open contact form"
+        );
+        contactPanel.setAttribute("aria-hidden", String(!open));
+        contactHint.textContent = open ? "close form" : "get in touch";
+        syncBodyLock(open);
+
+        if (open) {
+          window.setTimeout(function () {
+            if (!form.hidden) {
+              nameInput.focus({ preventScroll: true });
+            } else {
+              sendAnother.focus({ preventScroll: true });
+            }
+          }, 80);
+        } else if (restoreFocus) {
+          contactToggle.focus({ preventScroll: true });
+        }
+      }
+
+      function clearFieldError(input, errorEl) {
+        input.classList.remove("is-invalid");
+        input.removeAttribute("aria-invalid");
+        errorEl.textContent = "";
+      }
+
+      function setFieldError(input, errorEl, message) {
+        input.classList.add("is-invalid");
+        input.setAttribute("aria-invalid", "true");
+        errorEl.textContent = message;
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      }
+
+      contactToggle.addEventListener("click", function () {
+        var isOpen = layout.classList.contains("is-contact-open");
+        setContactOpen(!isOpen, false);
+      });
+
+      contactClose.addEventListener("click", function () {
+        setContactOpen(false, true);
+      });
+
+      contactBackdrop.addEventListener("click", function () {
+        setContactOpen(false, true);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (
+          event.key === "Escape" &&
+          layout.classList.contains("is-contact-open")
+        ) {
+          setContactOpen(false, true);
+        }
+      });
+
+      if (isDesktopQuery) {
+        var handleViewportChange = function () {
+          syncBodyLock(layout.classList.contains("is-contact-open"));
+        };
+        if (typeof isDesktopQuery.addEventListener === "function") {
+          isDesktopQuery.addEventListener("change", handleViewportChange);
+        } else if (typeof isDesktopQuery.addListener === "function") {
+          isDesktopQuery.addListener(handleViewportChange);
+        }
+      }
+
+      [
+        [nameInput, errorName],
+        [emailInput, errorEmail],
+        [messageInput, errorMessage],
+      ].forEach(function (pair) {
+        pair[0].addEventListener("input", function () {
+          clearFieldError(pair[0], pair[1]);
+        });
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var name = nameInput.value.trim();
+        var email = emailInput.value.trim();
+        var message = messageInput.value.trim();
+        var firstInvalid = null;
+
+        clearFieldError(nameInput, errorName);
+        clearFieldError(emailInput, errorEmail);
+        clearFieldError(messageInput, errorMessage);
+
+        if (!name) {
+          setFieldError(nameInput, errorName, "Please enter your name.");
+          firstInvalid = firstInvalid || nameInput;
+        }
+        if (!email || !isValidEmail(email)) {
+          setFieldError(emailInput, errorEmail, "Please enter a valid email address.");
+          firstInvalid = firstInvalid || emailInput;
+        }
+        if (!message) {
+          setFieldError(messageInput, errorMessage, "Please write a short message.");
+          firstInvalid = firstInvalid || messageInput;
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        var firstName = name.split(/\s+/)[0];
+        var subject = encodeURIComponent("Message from " + name);
+        var body = encodeURIComponent(
+          "Hi Ronit,\n\n" + message + "\n\n— " + name + " (" + email + ")"
+        );
+        mailtoFallback.setAttribute(
+          "href",
+          "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body
+        );
+        successTitle.textContent = "Thanks, " + firstName + "!";
+        form.hidden = true;
+        formSuccess.hidden = false;
+        sendAnother.focus();
+      });
+
+      sendAnother.addEventListener("click", function () {
+        form.reset();
+        clearFieldError(nameInput, errorName);
+        clearFieldError(emailInput, errorEmail);
+        clearFieldError(messageInput, errorMessage);
+        formSuccess.hidden = true;
+        form.hidden = false;
+        nameInput.focus();
       });
     })();
   </script>
